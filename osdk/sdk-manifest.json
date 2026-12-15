@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-301-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3011",
+  "ontologySha256": "3d9638414975a6b15edcf3ec3e5ecade4ce63f4a14e301dfcbfcea3f25bb6081",
+  "ontologyMetadataSha256": "d90a3e7db8d3757fb3995f8f51270b6699196836b8be70b8eb20bb43d0f6508c",
+  "sdkTreeSha256": "d3444045ed12cfecac162790d7856a7db72530866bdd1e38765c3cb14d38ea4e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fb78246cb09429cca4f4be1a60ceb9f932d9722c6c351b914e3c9ceb8157f97a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7a1237d4724e407044d68217359cb47c6a00ec78b1ec3cab9fe9eb5bc969e6c1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "254273c778f9999b9a20da586add96728ac7ba5f5d45d6260978635d1ae0057a"
+    },
+    {
+      "path": "sdk/ontology/actions/approveHullBlockClass.ts",
+      "sha256": "8d05d5fec5312b4610980f476f724334fb765843ebc162209499f40959c564ac"
+    },
+    {
+      "path": "sdk/ontology/actions/closeFabricationBatch.ts",
+      "sha256": "aa803aee78b648ddfc5743222a51c5da400d62c93b91bb1373486329affe7df4"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchRobotTask.ts",
+      "sha256": "3361fddb7a5678c157d9542b38dcfc68342d5b529565f56bef0f009c6cd1f59a"
+    },
+    {
+      "path": "sdk/ontology/actions/issueClassEvidence.ts",
+      "sha256": "2181784efb269b8da42152e9af84d5d64b3e421d4df6541c1e068915110cf238"
+    },
+    {
+      "path": "sdk/ontology/actions/recordNdtDefect.ts",
+      "sha256": "3fdc26ce0132836daea42667eb30d952688ecc78c28c3471952381c7c43035dd"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "68c205f920e1982b335975cf0ee8ae1a18663f97f02788edbfcfb541aa60a9fd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "befbfd83a6e378c400711b7607a452f8769219206322651ba488e9a9d919cf59"
+    },
+    {
+      "path": "sdk/ontology/objects/ClassEvidence.ts",
+      "sha256": "64ae0817d54c12a15684b0e650f675104105a5c7bc85a29ad6c136106cae2ecf"
+    },
+    {
+      "path": "sdk/ontology/objects/ClassRule.ts",
+      "sha256": "10d4f92dc7819931dbefd15b6d34c2ad241a7de9a66b2e8b4368f88679fc4c2c"
+    },
+    {
+      "path": "sdk/ontology/objects/FabricationBatch.ts",
+      "sha256": "1e688c0e47fb5227c81a75129d98e04979088d533ca73bb4f066070e05dbf373"
+    },
+    {
+      "path": "sdk/ontology/objects/HullBlock.ts",
+      "sha256": "f34d72a713d776e01e7ee7b0c642f078017a793c86056ba55c4e0b7b2815e2d5"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotDispatch.ts",
+      "sha256": "b849c6870b748a5f6c35ac1065e19e1a8d10a1da7f52db98adc393a64824ae2d"
+    },
+    {
+      "path": "sdk/ontology/objects/WeldJoint.ts",
+      "sha256": "4f3d78e56053ee77b62df2fa8322210fde2fb2436902a3acd62cc60199cc99f7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

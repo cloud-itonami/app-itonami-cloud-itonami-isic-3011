@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3011
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.shipyardhullfabrication.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3011")
+  (:iri-base "https://itonami.cloud/ns/shipyard-hull-fabrication#")
+
+  (class :shipyard-hull-fabrication/HullBlock
+    (:extends [:kotoba/Resource])
+    (:implements [:shipyard-hull-fabrication/DomainGovernedArtifact])
+    (:primary-key :shipyard-hull-fabrication/blockId)
+    (:required [:shipyard-hull-fabrication/blockId :shipyard-hull-fabrication/blockWeightKg :shipyard-hull-fabrication/plateGrade :shipyard-hull-fabrication/fabricationPhase :shipyard-hull-fabrication/isClassApproved :shipyard-hull-fabrication/lastUpdated :shipyard-hull-fabrication/dispatchId :shipyard-hull-fabrication/batchId])
+    (:invariant "A HullBlock cannot transition to isClassApproved=true unless all associated WeldJoints have ndtPassDate set and no isRepaired=true joints re")
+    (:meaning "governor"))
+
+  (class :shipyard-hull-fabrication/WeldJoint
+    (:extends [:kotoba/Resource])
+    (:implements [:shipyard-hull-fabrication/DomainGovernedArtifact])
+    (:primary-key :shipyard-hull-fabrication/jointId)
+    (:required [:shipyard-hull-fabrication/jointId :shipyard-hull-fabrication/weldProcess :shipyard-hull-fabrication/ndtMethod :shipyard-hull-fabrication/defectCount :shipyard-hull-fabrication/ndtPassDate :shipyard-hull-fabrication/isRepaired :shipyard-hull-fabrication/blockId])
+    (:invariant "Every WeldJoint must have at least one linked ClassRule with isMandatory=true, and the rule's effectiveFrom must precede the joint's ndtPass")
+    (:meaning "validator"))
+
+  (class :shipyard-hull-fabrication/ClassEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:shipyard-hull-fabrication/DomainGovernedArtifact])
+    (:primary-key :shipyard-hull-fabrication/evidenceId)
+    (:required [:shipyard-hull-fabrication/evidenceId :shipyard-hull-fabrication/issuingSociety :shipyard-hull-fabrication/jurisdictionCode :shipyard-hull-fabrication/issuedAt :shipyard-hull-fabrication/isRevoked :shipyard-hull-fabrication/validityMonths :shipyard-hull-fabrication/blockId])
+    (:invariant "A FabricationBatch cannot set isBatchComplete=true unless every HullBlock in batchBlocks has isClassApproved=true.")
+    (:meaning "governor"))
+
+  (class :shipyard-hull-fabrication/RobotDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:shipyard-hull-fabrication/DomainGovernedArtifact])
+    (:primary-key :shipyard-hull-fabrication/dispatchId)
+    (:required [:shipyard-hull-fabrication/dispatchId :shipyard-hull-fabrication/robotId :shipyard-hull-fabrication/taskType :shipyard-hull-fabrication/scheduledStart :shipyard-hull-fabrication/completedAt :shipyard-hull-fabrication/isOnSchedule])
+    (:invariant "A RobotDispatch cannot have completedAt set unless isOnSchedule is evaluated against scheduledStart and the actual completion falls within t")
+    (:meaning "validator"))
+
+  (class :shipyard-hull-fabrication/ClassRule
+    (:extends [:kotoba/Resource])
+    (:implements [:shipyard-hull-fabrication/DomainGovernedArtifact])
+    (:primary-key :shipyard-hull-fabrication/ruleId)
+    (:required [:shipyard-hull-fabrication/ruleId :shipyard-hull-fabrication/ruleCode :shipyard-hull-fabrication/jurisdiction :shipyard-hull-fabrication/effectiveFrom :shipyard-hull-fabrication/isMandatory :shipyard-hull-fabrication/revisionNumber :shipyard-hull-fabrication/jointId])
+    (:invariant "Once a ClassEvidence has isRevoked=true, no new HullBlock may link to it, and any existing HullBlock referencing it must be re-evaluated for")
+    (:meaning "governor"))
+
+  (class :shipyard-hull-fabrication/FabricationBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:shipyard-hull-fabrication/DomainGovernedArtifact])
+    (:primary-key :shipyard-hull-fabrication/batchId)
+    (:required [:shipyard-hull-fabrication/batchId :shipyard-hull-fabrication/bayNumber :shipyard-hull-fabrication/blockCount :shipyard-hull-fabrication/targetCompletion :shipyard-hull-fabrication/isBatchComplete :shipyard-hull-fabrication/createdBy])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A production batch grouping multiple hull blocks scheduled for simultaneous fabrication within a shipyard bay."))
+
+  (relation :shipyard-hull-fabrication/blockContainsWeldJoint
+    (:from :shipyard-hull-fabrication/HullBlock)
+    (:to :shipyard-hull-fabrication/WeldJoint)
+    (:foreign-key :shipyard-hull-fabrication/blockId))
+
+  (relation :shipyard-hull-fabrication/weldJointRequiresClassRule
+    (:from :shipyard-hull-fabrication/WeldJoint)
+    (:to :shipyard-hull-fabrication/ClassRule)
+    (:foreign-key :shipyard-hull-fabrication/jointId))
+
+  (relation :shipyard-hull-fabrication/hullBlockHasClassEvidence
+    (:from :shipyard-hull-fabrication/HullBlock)
+    (:to :shipyard-hull-fabrication/ClassEvidence)
+    (:foreign-key :shipyard-hull-fabrication/blockId))
+
+  (relation :shipyard-hull-fabrication/robotDispatchAssignedToBlock
+    (:from :shipyard-hull-fabrication/RobotDispatch)
+    (:to :shipyard-hull-fabrication/HullBlock)
+    (:foreign-key :shipyard-hull-fabrication/dispatchId))
+
+  (relation :shipyard-hull-fabrication/fabricationBatchGroupsBlocks
+    (:from :shipyard-hull-fabrication/FabricationBatch)
+    (:to :shipyard-hull-fabrication/HullBlock)
+    (:foreign-key :shipyard-hull-fabrication/batchId))
+
+  (action :shipyard-hull-fabrication/approve-hull-block-class
+    (:target :shipyard-hull-fabrication/HullBlock)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a hull block as class-approved after all associated weld joints have passed NDT screening and required class rules are verified."))
+
+  (action :shipyard-hull-fabrication/record-ndt-defect
+    (:target :shipyard-hull-fabrication/WeldJoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a defect found during non-destructive testing on a weld joint, incrementing the defect count and flagging for potential repair."))
+
+  (action :shipyard-hull-fabrication/issue-class-evidence
+    (:target :shipyard-hull-fabrication/ClassEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new class evidence record for a hull block, validating that all prerequisite NDT and rule-compliance checks are satisfied."))
+
+  (action :shipyard-hull-fabrication/dispatch-robot-task
+    (:target :shipyard-hull-fabrication/RobotDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules and assigns a robot to a hull-block fabrication task, recording the dispatch start time and target block."))
+
+  (action :shipyard-hull-fabrication/close-fabrication-batch
+    (:target :shipyard-hull-fabrication/FabricationBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a fabrication batch as complete when all constituent hull blocks have finished fabrication and passed class approval."))
+
+)
