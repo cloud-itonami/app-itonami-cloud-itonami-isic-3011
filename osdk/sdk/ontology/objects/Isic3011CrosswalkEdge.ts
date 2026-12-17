@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WeldJoint } from './WeldJoint.js';
-import type { ClassEvidence } from './ClassEvidence.js';
-import type { RobotDispatch } from './RobotDispatch.js';
-import type { FabricationBatch } from './FabricationBatch.js';
+import type { Isic3011ConceptNode } from './Isic3011ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,49 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HullBlock {
+export namespace Isic3011CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
-    | 'blockId'
-    | 'blockWeightKg'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dispatchId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'fabricationPhase'
     | 'governanceStatus'
-    | 'isClassApproved'
-    | 'lastUpdated'
-    | 'plateGrade'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly classEvidences: ClassEvidence.ObjectSet;
-    readonly dispatchRecord: $SingleLinkAccessor<RobotDispatch>;
-    readonly parentBatch: $SingleLinkAccessor<FabricationBatch>;
-    readonly weldJoints: WeldJoint.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3011ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BlockId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly blockId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'BlockWeightKg'
-     */
-    readonly blockWeightKg: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +58,9 @@ export namespace HullBlock {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dispatchId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,33 +76,39 @@ export namespace HullBlock {
     /**
      *   property status: active
      *
-     *   display name: 'FabricationPhase'
-     */
-    readonly fabricationPhase: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsClassApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly isClassApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlateGrade'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly plateGrade: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,35 +124,35 @@ export namespace HullBlock {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HullBlock, HullBlock.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3011CrosswalkEdge, Isic3011CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HullBlock.Props = keyof HullBlock.Props,
-  > = $Osdk.Instance<HullBlock, OPTIONS, K>;
+    K extends keyof Isic3011CrosswalkEdge.Props = keyof Isic3011CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3011CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HullBlock.Props = keyof HullBlock.Props,
+    K extends keyof Isic3011CrosswalkEdge.Props = keyof Isic3011CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HullBlock extends $ObjectTypeDefinition {
+export interface Isic3011CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HullBlock';
-  primaryKeyApiName: 'blockId';
+  apiName: 'Isic3011CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HullBlock.ObjectSet;
-    props: HullBlock.Props;
-    linksType: HullBlock.Links;
-    strictProps: HullBlock.StrictProps;
-    requiredProps: 'blockId';
-    apiName: 'HullBlock';
-    description: "A fabricated steel block forming part of a ship's hull structure, tracked from raw plate intake through welding and NDT screening to class approval.";
-    displayName: 'Hull Block';
+    objectSet: Isic3011CrosswalkEdge.ObjectSet;
+    props: Isic3011CrosswalkEdge.Props;
+    linksType: Isic3011CrosswalkEdge.Links;
+    strictProps: Isic3011CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3011CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3011 concepts to external registries.';
+    displayName: 'ISIC-3011 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,39 +160,30 @@ export interface HullBlock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classEvidences: $ObjectMetadata.Link<ClassEvidence, true>;
-      dispatchRecord: $ObjectMetadata.Link<RobotDispatch, false>;
-      parentBatch: $ObjectMetadata.Link<FabricationBatch, false>;
-      weldJoints: $ObjectMetadata.Link<WeldJoint, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3011ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'blockId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BlockId'
+       *   display name: 'ConceptNodeId'
        */
-      blockId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BlockWeightKg'
-       */
-      blockWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,9 +193,9 @@ export interface HullBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dispatchId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,33 +211,39 @@ export interface HullBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabricationPhase'
-       */
-      fabricationPhase: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsClassApproved'
+       *   display name: 'MappingRelation'
        */
-      isClassApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlateGrade'
+       *   display name: 'RepositoryAnchorId'
        */
-      plateGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,21 +257,21 @@ export interface HullBlock extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HullBlock';
+    rid: 'ri.Isic3011CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'blockId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HullBlock = {
+export const Isic3011CrosswalkEdge = {
   type: 'object',
-  apiName: 'HullBlock',
+  apiName: 'Isic3011CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'blockId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HullBlock',
+    rid: 'ri.Isic3011CrosswalkEdge',
   },
-} satisfies HullBlock & { internalDoNotUseMetadata: { rid: string } } as HullBlock;
+} satisfies Isic3011CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3011CrosswalkEdge;

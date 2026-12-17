@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HullBlock } from './HullBlock.js';
-import type { ClassRule } from './ClassRule.js';
+import type { Isic3011SchemeEntry } from './Isic3011SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WeldJoint {
+export namespace Isic3011Receipt {
   export type PropertyKeys =
-    | 'blockId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRepaired'
-    | 'jointId'
-    | 'ndtMethod'
-    | 'ndtPassDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weldProcess';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableRules: ClassRule.ObjectSet;
-    readonly parentBlock: $SingleLinkAccessor<HullBlock>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3011SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlockId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blockId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DefectCount'
-     */
-    readonly defectCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -77,27 +70,39 @@ export namespace WeldJoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsRepaired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRepaired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JointId'
+     *   display name: 'ReceiptId'
      */
-    readonly jointId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'NdtMethod'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ndtMethod: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NdtPassDate'
+     *   display name: 'RootCid'
      */
-    readonly ndtPassDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace WeldJoint {
     /**
      *   property status: active
      *
-     *   display name: 'WeldProcess'
+     *   display name: 'VerifiedAt'
      */
-    readonly weldProcess: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WeldJoint, WeldJoint.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3011Receipt, Isic3011Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WeldJoint.Props = keyof WeldJoint.Props,
-  > = $Osdk.Instance<WeldJoint, OPTIONS, K>;
+    K extends keyof Isic3011Receipt.Props = keyof Isic3011Receipt.Props,
+  > = $Osdk.Instance<Isic3011Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WeldJoint.Props = keyof WeldJoint.Props,
+    K extends keyof Isic3011Receipt.Props = keyof Isic3011Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WeldJoint extends $ObjectTypeDefinition {
+export interface Isic3011Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WeldJoint';
-  primaryKeyApiName: 'jointId';
+  apiName: 'Isic3011Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WeldJoint.ObjectSet;
-    props: WeldJoint.Props;
-    linksType: WeldJoint.Links;
-    strictProps: WeldJoint.StrictProps;
-    requiredProps: 'jointId';
-    apiName: 'WeldJoint';
-    description: 'An individual weld seam connecting two steel plates or blocks, with associated NDT screening results and defect records.';
-    displayName: 'Weld Joint';
+    objectSet: Isic3011Receipt.ObjectSet;
+    props: Isic3011Receipt.Props;
+    linksType: Isic3011Receipt.Links;
+    strictProps: Isic3011Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3011Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3011.';
+    displayName: 'ISIC-3011 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface WeldJoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<ClassRule, true>;
-      parentBlock: $ObjectMetadata.Link<HullBlock, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3011SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jointId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlockId'
+       *   display name: 'CanonicalTargetId'
        */
-      blockId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DefectCount'
-       */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +205,39 @@ export interface WeldJoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRepaired'
+       *   display name: 'OntologyVerificationState'
        */
-      isRepaired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JointId'
+       *   display name: 'ReceiptId'
        */
-      jointId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NdtMethod'
+       *   display name: 'RepositoryAnchorId'
        */
-      ndtMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NdtPassDate'
+       *   display name: 'RootCid'
        */
-      ndtPassDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface WeldJoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeldProcess'
+       *   display name: 'VerifiedAt'
        */
-      weldProcess: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WeldJoint';
+    rid: 'ri.Isic3011Receipt';
     status: 'ACTIVE';
-    titleProperty: 'jointId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WeldJoint = {
+export const Isic3011Receipt = {
   type: 'object',
-  apiName: 'WeldJoint',
+  apiName: 'Isic3011Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jointId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WeldJoint',
+    rid: 'ri.Isic3011Receipt',
   },
-} satisfies WeldJoint & { internalDoNotUseMetadata: { rid: string } } as WeldJoint;
+} satisfies Isic3011Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3011Receipt;
